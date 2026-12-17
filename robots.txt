@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://erfanm5152.github.io/sitemap.xml

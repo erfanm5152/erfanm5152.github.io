@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Model Gateway for Colab | vLLM, Ollama and Hugging Face</title>
+  <meta name="description" content="Run a local AI model gateway in Google Colab. Route inference to vLLM, Ollama or Hugging Face Transformers, check service health and inspect request timings.">
+  <link rel="canonical" href="https://erfanm5152.github.io/ai-model-gateway/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Model Gateway for Colab">
+  <meta property="og:description" content="Route model requests to vLLM, Ollama and Hugging Face Transformers from a Colab notebook.">
+  <meta property="og:url" content="https://erfanm5152.github.io/ai-model-gateway/">
+  <meta property="og:image" content="https://erfanm5152.github.io/ai-model-gateway/assets/request-path.png">
+  <meta property="og:image:alt" content="Client requests enter a FastAPI router and are sent to one of three supported inference backends.">
+  <meta name="theme-color" content="#14323d">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="./" aria-label="AI Model Gateway for Colab home"><span class="brand-mark" aria-hidden="true"></span> AI Model Gateway</a>
+      <nav aria-label="Project navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#backends">Backends</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#measure">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="frame hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">A Google Colab notebook</p>
+          <h1>AI Model<br class="wide-break"> Gateway</h1>
+          <p class="hero-summary">Run an inference backend, route model requests through FastAPI, and inspect service health from the same notebook.</p>
+          <a class="button" id="colab-link" href="#quickstart">Read the quickstart <span aria-hidden="true">↓</span></a>
+          <p class="hero-note">vLLM <span aria-hidden="true">/</span> Ollama <span aria-hidden="true">/</span> Hugging Face Transformers</p>
+        </div>
+        <figure class="hero-diagram">
+          <img src="assets/request-path.png" width="1240" height="730" alt="A notebook or API client sends a request to the FastAPI model router. The router selects the configured route to vLLM, Ollama or Hugging Face Transformers. Service monitoring observes health and request timings.">
+          <figcaption>One client request follows one configured backend route. The monitor observes service health and request timings.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section frame architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-heading">
+        <p class="eyebrow">Architecture</p>
+        <h2 id="architecture-title">Follow a request</h2>
+        <p>The configuration panel, request router and monitor have separate responsibilities.</p>
+      </div>
+      <ol class="flow">
+        <li>
+          <h3>Configure</h3>
+          <p>Choose a backend, a model and its role in the configuration panel. Apply those settings before starting the services.</p>
+        </li>
+        <li>
+          <h3>Route</h3>
+          <p>Use the route prefix from the router catalog. The router forwards the request to a configured target for that route, then returns the backend response.</p>
+        </li>
+        <li>
+          <h3>Observe</h3>
+          <p>Use health checks to see which services respond. Use the monitor to inspect request outcomes and latency during a run.</p>
+        </li>
+      </ol>
+      <p class="diagram-link"><a href="assets/gateway-architecture.png">Open the detailed notebook architecture diagram</a></p>
+    </section>
+
+    <section class="section backend-section" id="backends" aria-labelledby="backend-title">
+      <div class="frame">
+        <div class="section-heading">
+          <p class="eyebrow">Backend support</p>
+          <h2 id="backend-title">Choose an inference backend</h2>
+          <p>Available routes depend on the selected model, role and backend configuration.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Supported inference backends and where to start with each backend</caption>
+            <thead>
+              <tr><th scope="col">Backend</th><th scope="col">Route prefix</th><th scope="col">What to check</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">vLLM</th><td><code>/vllm/</code> or <code>/vllm/{role}/</code></td><td>Enable a role and choose a model that fits the runtime's accelerator memory.</td></tr>
+              <tr><th scope="row">Ollama</th><td><code>/ollama/</code></td><td>Check the model's capabilities and choose its supported API form.</td></tr>
+              <tr><th scope="row">Hugging Face Transformers</th><td><code>/hf/</code></td><td>Select the task and provide a token privately when a model requires one.</td></tr>
+              <tr><th scope="row">LM Studio</th><td><code>/lms/</code></td><td>Configure an existing compatible backend that the router can reach.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section frame quickstart" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="section-heading">
+        <p class="eyebrow">Quickstart</p>
+        <h2 id="quickstart-title">Try a local health check</h2>
+        <p>Select one backend and model in Colab, then run their startup cells and the FastAPI router. Run the check from the same runtime. If you changed the router port in the notebook, update the URL to match.</p>
+      </div>
+      <div class="example-grid">
+        <div class="code-panel">
+          <div class="code-label">Request · curl</div>
+          <pre aria-label="Command for checking the router health"><code>curl -fsS \
+  http://127.0.0.1:8015/router-health</code></pre>
+        </div>
+        <div class="code-panel">
+          <div class="code-label">Example response · one configured route</div>
+          <pre aria-label="Illustrative health response"><code>{
+  "status": "ok",
+  "routes": 1
+}</code></pre>
+        </div>
+      </div>
+      <p class="example-note">The route count reflects configuration. Check the backend's health and run a small inference request to confirm it can serve the model.</p>
+      <details class="routing-details">
+        <summary>Read gateway error responses</summary>
+        <dl>
+          <div><dt><code>400</code></dt><dd>The selected shared route has no model matching the requested name.</dd></div>
+          <div><dt><code>404</code></dt><dd>The request path has no configured route.</dd></div>
+          <div><dt><code>502</code></dt><dd>The router cannot reach the backend.</dd></div>
+          <div><dt><code>504</code></dt><dd>The backend times out before the response starts.</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <section class="section frame metrics" id="measure" aria-labelledby="metrics-title">
+      <div class="section-heading">
+        <p class="eyebrow">Measured result</p>
+        <h2 id="metrics-title">Measure routing overhead</h2>
+        <p>A loopback benchmark compared a direct request with a request through the Gateway. Both paths used the same controlled synthetic streaming backend on Windows with an Intel Core i5-10210U.</p>
+      </div>
+      <figure class="benchmark-figure">
+        <img src="assets/gateway-benchmark.png" width="1769" height="594" loading="lazy" alt="The median and 95th-percentile timings were 35.4 and 49.2 milliseconds to first text directly and 48.7 and 51.1 through the Gateway. End-to-end times were 151.4 and 168.3 directly and 166.5 and 169.7 through the Gateway.">
+        <figcaption>Five warm-ups plus 30 measured requests per path. All 30 requests succeeded on each path. The backend emitted synthetic text chunks and performed no model inference.</figcaption>
+      </figure>
+      <div class="table-wrap metric-table">
+        <table>
+          <caption class="visually-hidden">Measured loopback results with a synthetic streaming backend</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Direct</th><th scope="col">Via Gateway</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Time to first text</th><td>35.4 / 49.2 ms</td><td>48.7 / 51.1 ms</td></tr>
+            <tr><th scope="row">End-to-end latency</th><td>151.4 / 168.3 ms</td><td>166.5 / 169.7 ms</td></tr>
+            <tr><th scope="row">Median chunk rate</th><td>60.4 chunks/s</td><td>60.2 chunks/s</td></tr>
+            <tr><th scope="row">Successful requests</th><td>30 / 30</td><td>30 / 30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="example-note">Latency pairs show median and p95. The chunk rate describes the synthetic stream. It does not measure language model tokens.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>AI Model Gateway for Colab</span>
+      <a href="https://research.google.com/colaboratory/faq.html">Colab runtime and sharing documentation</a>
+    </div>
+  </footer>
+</body>
+</html>
