@@ -60,50 +60,130 @@ nav a:is(:hover, :focus-visible) { color: var(--white); text-decoration: underli
 .button:hover { background: #ffd7b8; text-decoration: underline; text-underline-offset: .2rem; }
 .button:focus-visible { outline-color: var(--apricot); }
 .request-path {
-  position: relative;
   container-type: inline-size;
   overflow: hidden;
   border: 1px solid #54727b;
   border-radius: .7rem;
 }
-.request-path img { width: 100%; }
-/* Match the raster diagram's right-hand column on its 1240 x 730 coordinate grid. */
-.request-lms-node {
+.request-canvas {
+  --flow-center: 53.9%;
+  --connector: #adcad0;
+  --line-width: max(1px, .32cqw);
+  position: relative;
+  aspect-ratio: 1240 / 730;
+  background: radial-gradient(circle, #294750 .08cqw, transparent .12cqw) 0 0 / 2.5cqw 2.5cqw, var(--sea-deep);
+  color: #f4f6f2;
+}
+.request-heading {
   position: absolute;
-  top: 81.92%;
-  left: 63.06%;
+  inset: 4.5% 3.55% auto;
+  height: 16.4%;
+  border-bottom: max(1px, .16cqw) solid #45616a;
+}
+.request-title { font: 700 3.35cqw/1.16 var(--body); }
+.request-caption { margin-top: .75cqw; color: var(--sea-muted); font: 2.08cqw/1.2 var(--body); }
+.request-node {
   display: flex;
-  align-items: center;
-  width: 33.39%;
-  height: 12.6%;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
   padding-inline: 1.8cqw;
   border: max(1px, .16cqw) solid #567079;
   border-radius: 1.61cqw;
   background: #1d4551;
-  color: #f4f6f2;
-  font: 700 2.58cqw/1.2 var(--body);
+  font: 700 2.58cqw/1.22 var(--body);
   white-space: nowrap;
 }
-.request-lms-connector {
-  --stroke: max(1px, .32cqw);
+.request-node small { margin-top: 1cqw; color: #d6e5e8; font: 2.09cqw/1.19 var(--body); }
+.request-client,
+.request-router {
   position: absolute;
-  top: 70.27%;
-  left: 61.64%;
-  width: 1.42%;
-  height: 18.17%;
-  border: solid #adcad0;
-  border-width: 0 0 var(--stroke) var(--stroke);
+  top: var(--flow-center);
+  transform: translateY(-50%);
 }
-.request-lms-connector::after {
+.request-client { left: 3.63%; width: 21.94%; height: 16.85%; }
+.request-router {
+  left: 28.95%;
+  width: 23.15%;
+  height: 20.55%;
+  border-color: var(--apricot);
+  background: var(--apricot);
+  color: #38231e;
+}
+.request-router small { color: #523b32; }
+.request-monitor {
   position: absolute;
-  right: .15cqw;
-  bottom: -.49cqw;
-  width: .9cqw;
-  height: .9cqw;
-  border: solid #adcad0;
-  border-width: var(--stroke) var(--stroke) 0 0;
+  top: 79.5%;
+  left: 28.95%;
+  width: 31.73%;
+  height: 16.3%;
+  background: #183945;
+  font-size: 2.42cqw;
+}
+.request-backends {
+  --backend-height: 7.35cqw;
+  --branch-width: 5.17cqw;
+  position: absolute;
+  top: 23.56%;
+  right: 3.55%;
+  left: 63.06%;
+  display: grid;
+  grid-auto-rows: var(--backend-height);
+  gap: 2.1cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.request-backends > li { position: relative; }
+.request-backends::before {
+  position: absolute;
+  top: calc(var(--backend-height) / 2);
+  bottom: calc(var(--backend-height) / 2);
+  left: calc(-1 * var(--branch-width));
+  width: var(--line-width);
+  background: var(--connector);
   content: "";
-  transform: rotate(45deg);
+}
+.request-backends > li::before,
+.request-client::before,
+.request-router::before {
+  position: absolute;
+  top: 50%;
+  height: var(--line-width);
+  background: var(--connector);
+  content: "";
+  transform: translateY(-50%);
+}
+.request-backends > li::before {
+  left: calc(-1 * var(--branch-width));
+  width: var(--branch-width);
+}
+.request-client::before {
+  left: 100%;
+  width: 3.5cqw;
+  background: var(--apricot);
+}
+.request-router::before { left: 100%; width: 5.95cqw; }
+.request-backends > li::after,
+.request-client::after {
+  position: absolute;
+  top: 50%;
+  width: .92cqw;
+  height: .92cqw;
+  border: solid var(--connector);
+  border-width: var(--line-width) var(--line-width) 0 0;
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+.request-backends > li::after { right: calc(100% + .04cqw); }
+.request-client::after { left: calc(100% + 2.46cqw); border-color: var(--apricot); }
+.request-router::after {
+  position: absolute;
+  top: 100%;
+  left: 47.5%;
+  height: 8.92cqw;
+  border-left: var(--line-width) dashed #698b94;
+  content: "";
 }
 .hero-diagram figcaption { margin-top: .8rem; color: var(--sea-muted); font-size: .86rem; line-height: 1.45; }
 
