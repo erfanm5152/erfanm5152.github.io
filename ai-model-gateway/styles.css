@@ -236,13 +236,44 @@ code { font: .91rem/1.52 var(--mono); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: hero-entry .5s ease-out; }
+  .button { transition: background-color .18s ease-out; }
   .button span { transition: transform .18s ease-out; }
   .button:is(:hover, :focus-visible) span { transform: translateY(.16rem); }
+  .routing-details[open] dl { animation: show-routing-details .22s ease-out; }
+
+  .request-canvas::after {
+    position: absolute;
+    z-index: 1;
+    width: max(3px, .9cqw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--apricot);
+    box-shadow: 0 0 .7cqw var(--apricot);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: route-pulse 1.4s .35s linear both;
+  }
 }
 
 @keyframes hero-entry {
   from { transform: translateY(.4rem); }
   to { transform: translateY(0); }
+}
+
+/* Follow the shared connector from the router to the LM Studio example route. */
+@keyframes route-pulse {
+  0% { left: 52.1%; top: var(--flow-center); opacity: 0; }
+  10%, 89% { opacity: 1; }
+  25% { left: 57.89%; top: var(--flow-center); }
+  72% { left: 57.89%; top: 77.96%; }
+  100% { left: 63.06%; top: 77.96%; opacity: 0; }
+}
+
+@keyframes show-routing-details {
+  from { opacity: .65; transform: translateY(.22rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 51rem) {
