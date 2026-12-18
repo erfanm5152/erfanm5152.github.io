@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Model Gateway for Colab | vLLM, Ollama and Hugging Face</title>
-  <meta name="description" content="Run a local AI model gateway in Google Colab. Route inference to vLLM, Ollama or Hugging Face Transformers, check service health and inspect request timings.">
+  <title>AI Model Gateway for Colab | vLLM, LM Studio, Ollama and Hugging Face</title>
+  <meta name="description" content="Run a local AI model gateway in Google Colab. Route inference to vLLM, LM Studio, Ollama or Hugging Face Transformers, check service health and inspect request timings.">
   <link rel="canonical" href="https://erfanm5152.github.io/ai-model-gateway/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Model Gateway for Colab">
-  <meta property="og:description" content="Route model requests to vLLM, Ollama and Hugging Face Transformers from a Colab notebook.">
+  <meta property="og:description" content="Route model requests to vLLM, LM Studio, Ollama and Hugging Face Transformers from a Colab notebook.">
   <meta property="og:url" content="https://erfanm5152.github.io/ai-model-gateway/">
-  <meta property="og:image" content="https://erfanm5152.github.io/ai-model-gateway/assets/request-path.png">
-  <meta property="og:image:alt" content="Client requests enter a FastAPI router and are sent to one of three supported inference backends.">
+  <meta property="og:image" content="https://erfanm5152.github.io/ai-model-gateway/assets/gateway-architecture.png">
+  <meta property="og:image:alt" content="Nginx and FastAPI route requests to vLLM, LM Studio, Ollama or Hugging Face Transformers. A local monitor records service health and request timings.">
   <meta name="theme-color" content="#14323d">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -37,11 +37,26 @@
           <h1>AI Model<br class="wide-break"> Gateway</h1>
           <p class="hero-summary">Run an inference backend, route model requests through FastAPI, and inspect service health from the same notebook.</p>
           <a class="button" id="colab-link" href="#quickstart">Read the quickstart <span aria-hidden="true">↓</span></a>
-          <p class="hero-note">vLLM <span aria-hidden="true">/</span> Ollama <span aria-hidden="true">/</span> Hugging Face Transformers</p>
+          <p class="hero-note">vLLM <span aria-hidden="true">/</span> LM Studio <span aria-hidden="true">/</span> Ollama <span aria-hidden="true">/</span> Hugging Face Transformers</p>
         </div>
         <figure class="hero-diagram">
-          <img src="assets/request-path.png" width="1240" height="730" alt="A notebook or API client sends a request to the FastAPI model router. The router selects the configured route to vLLM, Ollama or Hugging Face Transformers. Service monitoring observes health and request timings.">
-          <figcaption>One client request follows one configured backend route. The monitor observes service health and request timings.</figcaption>
+          <div class="request-path">
+            <p class="request-path-title">Request path</p>
+            <div class="request-flow">
+              <div class="request-node">Notebook <small>or API client</small></div>
+              <span class="request-arrow" aria-hidden="true"></span>
+              <div class="request-node router-node">FastAPI router <small>Route prefix + model</small></div>
+              <span class="request-arrow backend-arrow" aria-hidden="true"></span>
+              <ul class="request-targets" aria-label="Inference backends">
+                <li>vLLM</li>
+                <li>LM Studio</li>
+                <li>Ollama</li>
+                <li>Hugging Face Transformers</li>
+              </ul>
+            </div>
+            <p class="request-monitor">Service monitoring <span>Health and request timings</span></p>
+          </div>
+          <figcaption>FastAPI forwards each client request to one configured backend.</figcaption>
         </figure>
       </div>
     </section>
@@ -86,7 +101,7 @@
               <tr><th scope="row">vLLM</th><td><code>/vllm/</code> or <code>/vllm/{role}/</code></td><td>Enable a role and choose a model that fits the runtime's accelerator memory.</td></tr>
               <tr><th scope="row">Ollama</th><td><code>/ollama/</code></td><td>Check the model's capabilities and choose its supported API form.</td></tr>
               <tr><th scope="row">Hugging Face Transformers</th><td><code>/hf/</code></td><td>Select the task and provide a token privately when a model requires one.</td></tr>
-              <tr><th scope="row">LM Studio</th><td><code>/lms/</code></td><td>Configure an existing compatible backend that the router can reach.</td></tr>
+              <tr><th scope="row">LM Studio</th><td><code>/lms/</code></td><td>Configure a GGUF model for chat or embeddings. Check the model list at the LM Studio server before sending inference requests.</td></tr>
             </tbody>
           </table>
         </div>
