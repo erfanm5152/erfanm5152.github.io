@@ -13,7 +13,8 @@
   <meta property="og:image" content="https://erfanm5152.github.io/ai-model-gateway/assets/gateway-architecture.png">
   <meta property="og:image:alt" content="Nginx and FastAPI route requests to vLLM, LM Studio, Ollama or Hugging Face Transformers. A local monitor records service health and request timings.">
   <meta name="theme-color" content="#14323d">
-  <link rel="stylesheet" href="styles.css?v=d07ab7e8a7fe">
+  <link rel="stylesheet" href="styles.css?v=f0fd080f1c71">
+  <script type="module" src="request-animation.js?v=0875a2e8669d"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,9 +56,13 @@
                 <li class="request-node">Hugging Face</li>
                 <li class="request-node">LM Studio</li>
               </ul>
+              <span class="request-pulse" aria-hidden="true" hidden></span>
             </div>
           </div>
-          <figcaption>One client request follows one configured backend route. The monitor observes service health and request timings.</figcaption>
+          <figcaption>
+            One client request follows one configured backend route. The monitor observes service health and request timings.
+            <button class="request-animation-control" type="button" hidden>Pause animation</button>
+          </figcaption>
         </figure>
       </div>
     </section>

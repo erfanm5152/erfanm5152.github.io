@@ -185,6 +185,33 @@ nav a:is(:hover, :focus-visible) { color: var(--white); text-decoration: underli
   border-left: var(--line-width) dashed #698b94;
   content: "";
 }
+.request-pulse {
+  position: absolute;
+  z-index: 1;
+  width: max(4px, 1.08cqw);
+  aspect-ratio: 1;
+  border: max(1px, .15cqw) solid #8b5134;
+  border-radius: 50%;
+  background: #ffe9d6;
+  box-shadow: 0 0 .7cqw var(--apricot);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.request-animation-control {
+  margin-inline-start: .45rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.request-animation-control:is(:hover, :focus-visible) { color: var(--white); }
+.request-animation-control:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
 .hero-diagram figcaption { margin-top: .8rem; color: var(--sea-muted); font-size: .86rem; line-height: 1.45; }
 
 .section { padding-block: clamp(2.5rem, 5.5vw, 4.8rem); }
@@ -240,35 +267,11 @@ code { font: .91rem/1.52 var(--mono); }
   .button span { transition: transform .18s ease-out; }
   .button:is(:hover, :focus-visible) span { transform: translateY(.16rem); }
   .routing-details[open] dl { animation: show-routing-details .22s ease-out; }
-
-  .request-canvas::after {
-    position: absolute;
-    z-index: 1;
-    width: max(3px, .9cqw);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--apricot);
-    box-shadow: 0 0 .7cqw var(--apricot);
-    content: "";
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    animation: route-pulse 1.4s .35s linear both;
-  }
 }
 
 @keyframes hero-entry {
   from { transform: translateY(.4rem); }
   to { transform: translateY(0); }
-}
-
-/* Follow the shared connector from the router to the LM Studio example route. */
-@keyframes route-pulse {
-  0% { left: 52.1%; top: var(--flow-center); opacity: 0; }
-  10%, 89% { opacity: 1; }
-  25% { left: 57.89%; top: var(--flow-center); }
-  72% { left: 57.89%; top: 77.96%; }
-  100% { left: 63.06%; top: 77.96%; opacity: 0; }
 }
 
 @keyframes show-routing-details {
