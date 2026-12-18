@@ -41,22 +41,11 @@
         </div>
         <figure class="hero-diagram">
           <div class="request-path">
-            <p class="request-path-title">Request path</p>
-            <div class="request-flow">
-              <div class="request-node">Notebook <small>or API client</small></div>
-              <span class="request-arrow" aria-hidden="true"></span>
-              <div class="request-node router-node">FastAPI router <small>Route prefix + model</small></div>
-              <span class="request-arrow backend-arrow" aria-hidden="true"></span>
-              <ul class="request-targets" aria-label="Inference backends">
-                <li>vLLM</li>
-                <li>LM Studio</li>
-                <li>Ollama</li>
-                <li>Hugging Face Transformers</li>
-              </ul>
-            </div>
-            <p class="request-monitor">Service monitoring <span>Health and request timings</span></p>
+            <img src="assets/request-path.png" width="1240" height="730" alt="A notebook or API client sends a request to the FastAPI router. The router uses the route prefix and model to select vLLM, Ollama, Hugging Face Transformers, or LM Studio. The monitor observes service health and request timings.">
+            <span class="request-lms-connector" aria-hidden="true"></span>
+            <span class="request-lms-node" aria-hidden="true">LM Studio</span>
           </div>
-          <figcaption>FastAPI forwards each client request to one configured backend.</figcaption>
+          <figcaption>One client request follows one configured backend route. The monitor observes service health and request timings.</figcaption>
         </figure>
       </div>
     </section>
