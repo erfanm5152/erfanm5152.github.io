@@ -111,6 +111,15 @@ nav a:is(:hover, :focus-visible) { color: var(--white); text-decoration: underli
   color: #38231e;
 }
 .request-router small { color: #523b32; }
+.request-node.is-active {
+  border-color: var(--apricot);
+  background: #2b5663;
+  box-shadow: 0 0 1.6cqw #f7bd9152;
+}
+.request-router.is-active {
+  border-color: #fff1df;
+  background: #ffdbbc;
+}
 .request-monitor {
   position: absolute;
   top: 79.5%;
@@ -263,6 +272,7 @@ code { font: .91rem/1.52 var(--mono); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: hero-entry .5s ease-out; }
+  .request-node { transition: background-color .18s ease-out, border-color .18s ease-out, box-shadow .18s ease-out; }
   .button { transition: background-color .18s ease-out; }
   .button span { transition: transform .18s ease-out; }
   .button:is(:hover, :focus-visible) span { transform: translateY(.16rem); }
