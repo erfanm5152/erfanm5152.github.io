@@ -14,8 +14,8 @@
   <meta property="og:image" content="https://erfanm5152.github.io/ai-model-gateway/assets/gateway-architecture.png">
   <meta property="og:image:alt" content="Nginx and FastAPI route requests to vLLM, LM Studio, Ollama or Hugging Face Transformers. A local monitor records service health and request timings.">
   <meta name="theme-color" content="#14323d">
-  <link rel="stylesheet" href="styles.css?v=fd91b9b64392">
-  <script type="module" src="request-animation.js?v=7ca1dde4579e"></script>
+  <link rel="stylesheet" href="styles.css?v=db90e201c0b8">
+  <script type="module" src="request-animation.js?v=d17a5ee68d47"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,8 +35,7 @@
     <section class="hero">
       <div class="frame hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">A Google Colab notebook</p>
-          <h1>AI Model<br class="wide-break"> Gateway</h1>
+          <h1>AI Model<br class="wide-break"> Gateway <span class="hero-platform">for Colab</span></h1>
           <p class="hero-note">vLLM <span aria-hidden="true">/</span> LM Studio <span aria-hidden="true">/</span> Ollama <span aria-hidden="true">/</span> Hugging Face Transformers</p>
           <p class="hero-summary">Run an inference backend, route model requests through FastAPI, and inspect service health from the same notebook.</p>
           <a class="button" id="colab-link" href="https://colab.research.google.com/drive/17TIjExwb0iXTcI9JI9nogfJ_dp9EQR4H" target="_blank" rel="noopener">Open in Colab <span aria-hidden="true">↗</span></a>
@@ -62,7 +61,6 @@
           </div>
           <figcaption>
             One client request follows one configured backend route. The monitor observes service health and request timings.
-            <button class="request-animation-control" type="button" hidden>Pause animation</button>
           </figcaption>
         </figure>
       </div>
@@ -118,8 +116,8 @@
     <section class="section frame quickstart" id="quickstart" aria-labelledby="quickstart-title">
       <div class="section-heading">
         <p class="eyebrow">Quickstart</p>
-        <h2 id="quickstart-title">Try a local health check</h2>
-        <p>Select one backend and model in Colab, then run their startup cells and the FastAPI router. Run the check from the same runtime. If you changed the router port in the notebook, update the URL to match.</p>
+        <h2 id="quickstart-title">Try the gateway in Colab</h2>
+        <p>Run the startup cells for your selected model and the FastAPI router. Check router health from a notebook cell in the same Colab runtime.</p>
       </div>
       <div class="example-grid">
         <div class="code-panel">
@@ -136,6 +134,38 @@
         </div>
       </div>
       <p class="example-note">The route count reflects configuration. Check the backend's health and run a small inference request to confirm it can serve the model.</p>
+      <section class="embedding-example" aria-labelledby="embedding-title">
+        <h3 id="embedding-title">Create an embedding with vLLM</h3>
+        <p class="example-note">In a Colab GPU runtime, keep the notebook's default vLLM preset and start the model, router, and Nginx. Run this Python example in a new cell in the same notebook.</p>
+        <div class="example-grid">
+          <div class="code-panel">
+            <div class="code-label">Request · Python</div>
+            <pre aria-label="Python request for a vLLM embedding"><code>import requests
+
+base_url = "http://127.0.0.1:9000"
+response = requests.post(
+    f"{base_url}/vllm/embedding/v1/embeddings",
+    headers=build_gateway_headers(),
+    json={
+        "model": "bge-small-en",
+        "input": ["An example sentence for the gateway."],
+    },
+    timeout=60,
+)
+response.raise_for_status()
+result = response.json()
+vector = result["data"][0]["embedding"]
+print(result["model"], len(result["data"]), len(vector))</code></pre>
+          </div>
+          <div>
+            <div class="code-panel">
+              <div class="code-label">Expected output</div>
+              <pre><code>bge-small-en 1 384</code></pre>
+            </div>
+            <p class="example-note">The output shows the model alias, the number of returned vectors, and the 384 coordinates in the first vector.</p>
+          </div>
+        </div>
+      </section>
       <details class="routing-details">
         <summary>Read gateway error responses</summary>
         <dl>
@@ -149,8 +179,32 @@
 
     <section class="section frame metrics" id="measure" aria-labelledby="metrics-title">
       <div class="section-heading">
-        <p class="eyebrow">Measured result</p>
-        <h2 id="metrics-title">Measure routing overhead</h2>
+        <p class="eyebrow">Results</p>
+        <h2 id="metrics-title">Live Colab validation</h2>
+        <p>Six backend profiles ran in each of three ingress modes on a hosted Colab runtime with an NVIDIA Tesla T4. The tests exercised chat, embeddings, reranking, gateway authentication, and monitoring across the configured backends.</p>
+      </div>
+      <div class="table-wrap acceptance-table">
+        <table>
+          <caption class="visually-hidden">Live acceptance checks by ingress on Colab</caption>
+          <thead>
+            <tr><th scope="col">Ingress</th><th scope="col">Passed</th><th scope="col">Failed</th><th scope="col">SSE skips</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Loopback</th><td>146</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Cloudflare Quick Tunnel</th><td>92</td><td>0</td><td>4</td></tr>
+            <tr><th scope="row">Cloudflare named tunnel</th><td>96</td><td>0</td><td>0</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td>334</td><td>0</td><td>4</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="example-note">The four skipped checks used Server-Sent Events, which fall outside <a href="https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/#limitations">Quick Tunnel support</a>. All four corresponding streaming checks passed through the named tunnel.</p>
+    </section>
+
+    <section class="section frame metrics" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="section-heading">
+        <h2 id="benchmark-title">Routing overhead benchmark</h2>
         <p>A loopback benchmark compared a direct request with a request through the Gateway. Both paths used the same controlled synthetic streaming backend on Windows with an Intel Core i5-10210U.</p>
       </div>
       <figure class="benchmark-figure">

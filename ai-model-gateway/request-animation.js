@@ -4,12 +4,10 @@ const router = canvas.querySelector(".request-router");
 const backendList = canvas.querySelector(".request-backends");
 const backends = Array.from(backendList.children);
 const marker = canvas.querySelector(".request-pulse");
-const control = document.querySelector(".request-animation-control");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 let remaining = [];
 let lastBackend;
-let paused = false;
 let activeBox;
 let routeAnimation;
 let nextRequest;
@@ -110,18 +108,12 @@ function syncAnimation() {
   routeAnimation = undefined;
   marker.hidden = true;
   highlight();
-  control.hidden = reducedMotion.matches;
-  control.textContent = paused ? "Resume animation" : "Pause animation";
-  if (!reducedMotion.matches && !paused) {
+  if (!reducedMotion.matches) {
     playRequest();
   }
 }
 
 if (typeof marker.animate === "function") {
-  control.addEventListener("click", () => {
-    paused = !paused;
-    syncAnimation();
-  });
   reducedMotion.addEventListener("change", syncAnimation);
   syncAnimation();
 }
